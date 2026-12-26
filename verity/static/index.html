@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VERITY — Evidence before answers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <!-- Mobile header -->
+  <header class="mobile-bar">
+    <a class="brand" data-nav="home"><span class="brand-mark">verity</span></a>
+    <button class="menu-btn" id="mobileMenuBtn" type="button">Menu</button>
+  </header>
+
+  <div class="shell">
+    <!-- Persistent left editorial navigation rail -->
+    <aside class="rail" id="rail">
+      <a class="brand" data-nav="home" aria-label="VERITY home">
+        <span class="brand-mark">verity</span>
+        <span class="brand-tag">v0.1</span>
+      </a>
+
+      <nav class="rail-nav" aria-label="Primary">
+        <a class="rail-link is-active" data-nav="home">Home</a>
+        <a class="rail-link" data-nav="engine">Engine</a>
+        <a class="rail-link" data-nav="inspect">Inspect</a>
+        <a class="rail-link" data-nav="claims">Claims</a>
+        <a class="rail-link" data-nav="research">Research</a>
+        <a class="rail-link" data-nav="about">About</a>
+        <a class="rail-link" data-nav="index">Index</a>
+
+        <div class="rail-group-label">Tools</div>
+        <div class="rail-sub">
+          <a class="rail-link" data-nav="api">API Lab</a>
+          <a class="rail-link" data-nav="firewall">Firewall</a>
+          <a class="rail-link" href="/docs" target="_blank" rel="noopener noreferrer">OpenAPI ↗</a>
+        </div>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="rail-user" id="railUser">
+          <div class="rail-user-name" id="railUserName">—</div>
+          <div class="rail-user-email" id="railUserEmail">—</div>
+          <button class="rail-logout-btn" type="button" id="btnLogout">Sign out</button>
+        </div>
+        <button class="rail-cta" type="button" data-nav="engine">Run a search</button>
+        <a class="rail-util" data-nav="firewall"><span class="tri-warn"></span><span>Firewall &amp; SSRF</span></a>
+        <div class="health-mini" id="railHealth">
+          <span class="health-dot" id="healthDot"></span>
+          <span id="healthText">connecting…</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content canvas -->
+    <main class="canvas">
+      <!-- ==================== HOME ==================== -->
+      <div class="view is-active" id="view-home">
+        <section class="hero" id="heroSentinel">
+          <div class="media-bg" id="slot-hero"></div>
+          <span class="hero-anchor" aria-hidden="true"></span>
+          <div class="hero-content">
+            <div class="eyebrow">Evidence-first web intelligence engine</div>
+            <h1 class="display">Evidence before answers — verifiable proof behind every claim.</h1>
+            <p class="lede">
+              VERITY discovers pages, slices unfamiliar layouts into stable addressable units, isolates untrusted text from instructions, and traces every fact back to its source URL, section heading, and date.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--light" type="button" data-nav="engine">Launch Engine</button>
+              <button class="btn btn--light-outline" type="button" data-nav="inspect">Inspect a URL</button>
+            </div>
+          </div>
+          <span class="slot-hint-corner" id="hint-hero">SLOT 01 · HERO MEDIA</span>
+        </section>
+
+        <!-- Live Engine Metrics Grid -->
+        <section class="band">
+          <span class="band-anchor band-anchor--accent" aria-hidden="true"></span>
+          <div class="inner">
+            <h2 class="title">Live corpus &amp; engine status.</h2>
+            <p class="lede mb-0">Numbers below are read directly from your running SQLite index and health endpoint — zero hardcoded metrics.</p>
+            <div class="kpi-grid" id="homeKpis">
+              <div class="kpi-cell"><div class="kpi-num" id="kpiPages">—</div><div class="kpi-label">pages indexed</div><div class="kpi-sub" id="kpiSources">awaiting /stats</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="kpiSlices">—</div><div class="kpi-label">addressable slices</div><div class="kpi-sub" id="kpiTables">0 tables extracted</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="kpiFlagged">—</div><div class="kpi-label">pages flagged</div><div class="kpi-sub" id="kpiStale">prompt-injection monitor</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="kpiGuard">—</div><div class="kpi-label">SSRF boundary</div><div class="kpi-sub" id="kpiRender">JS rendering status</div></div>
+            </div>
+
+            <div class="mt-24">
+              <h3 class="subhead">Discover, slice, and verify in one local engine</h3>
+              <div class="check-list">
+                <div class="check-item"><span class="check-box">✓</span><span><strong>/find — Adaptive discovery.</strong> Ranks candidates using BM25 relevance, query coverage, structural authority hints, freshness, SEO spam penalties, and duplicate collapse — with plain-English rank explanations.</span></div>
+                <div class="check-item"><span class="check-box">✓</span><span><strong>/inspect → /open — Exact evidence slices.</strong> Preserves nested headings, lists, and table headers across chunks; returns deterministic slice IDs with retrieval timestamp and provenance.</span></div>
+                <div class="check-item"><span class="check-box">✓</span><span><strong>/claims &amp; /research — Honest verification.</strong> Flags conflicting values without silently resolving them, separates published/modified/retrieved dates, blocks private-network SSRF, and neutralizes instruction-like web text.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Wide showcase media slot -->
+        <section class="band">
+          <span class="band-anchor" aria-hidden="true"></span>
+          <div class="inner">
+            <div class="between">
+              <div>
+                <h2 class="title">Powered by traceable evidence</h2>
+                <p class="lede mb-0">Every result opens to its exact source passage — never a blended summary detached from where the fact lived.</p>
+              </div>
+              <button class="btn btn--ghost" type="button" data-nav="claims">Open Claims View →</button>
+            </div>
+            <div class="media-frame media-frame--wide mt-20" id="slot-feature_wide"></div>
+          </div>
+        </section>
+
+        <!-- Interactive Demo Reel Carousel (Inspo #1) -->
+        <section class="band">
+          <span class="band-anchor band-anchor--accent" aria-hidden="true"></span>
+          <div class="inner">
+            <h2 class="title">See how VERITY handles each stage</h2>
+            <div class="carousel-wrap">
+              <div class="carousel-stage">
+                <div class="media-frame" id="carouselMedia"></div>
+                <div class="carousel-copy">
+                  <div class="eyebrow" id="carouselEyebrow">STAGE 01</div>
+                  <h3 class="title" id="carouselTitle">—</h3>
+                  <p class="lede" id="carouselBody">—</p>
+                  <button class="btn" type="button" id="carouselCta">Try it live →</button>
+                </div>
+              </div>
+              <div class="carousel-foot">
+                <div class="carousel-dots" id="carouselDots"></div>
+                <div class="c-arrows">
+                  <button class="c-arrow" type="button" id="carouselPrev" aria-label="Previous slide">←</button>
+                  <button class="c-arrow" type="button" id="carouselNext" aria-label="Next slide">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dark Editorial Research Teaser Band (Inspo #4) -->
+        <section class="band surface-dark">
+          <span class="band-anchor" aria-hidden="true"></span>
+          <div class="inner">
+            <div class="between">
+              <div>
+                <div class="eyebrow">Multi-hop &amp; security layer</div>
+                <h2 class="title">VERITY Research &amp; Firewall</h2>
+                <p class="lede mb-0">Best-first link traversal with hop limits, loop prevention, strict redirect SSRF checks, and prompt-injection quarantine.</p>
+              </div>
+              <button class="btn btn--light-outline" type="button" data-nav="research">Enter Research Lab →</button>
+            </div>
+            <div class="trio-grid">
+              <div class="trio-cell">
+                <h3>Discover</h3>
+                <p>Follows relevant internal and external links up to configurable depth and page budgets while skipping binaries, loops, and unsafe targets.</p>
+              </div>
+              <div class="trio-cell">
+                <h3>Verify</h3>
+                <p>Extracts factual claims with full provenance chains back to the seed page, surfacing conflicting numbers, dates, and definitions side by side.</p>
+              </div>
+              <div class="trio-cell">
+                <h3>Neutralize</h3>
+                <p>Strips hidden DOM text, comments, and invisible Unicode; flags instruction-like lines aimed at AI agents and marks all page output untrusted.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Indexed Pages preview -->
+        <section class="band">
+          <span class="band-anchor" aria-hidden="true"></span>
+          <div class="inner">
+            <div class="between">
+              <div>
+                <h2 class="title">Recently indexed pages</h2>
+                <p class="lede mb-0">Live snapshot from your local SQLite store. Click any row to inspect its slices.</p>
+              </div>
+              <button class="btn btn--ghost" type="button" data-nav="index">Browse full index →</button>
+            </div>
+            <div class="list-stack" id="homeRecent"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== ENGINE (/find) ==================== -->
+      <div class="view" id="view-engine">
+        <section class="band">
+          <span class="band-anchor band-anchor--accent" aria-hidden="true"></span>
+          <div class="inner">
+            <div class="eyebrow">/find — intelligent page discovery</div>
+            <h1 class="display">Search &amp; rank with explainable signals.</h1>
+            <p class="lede">
+              Queries the configured discovery providers (default: local SQLite index) and optional seed URLs. Ranks pages by BM25 relevance, coverage, structural authority, quality, freshness, spam penalties, and injection risk.
+            </p>
+
+            <div class="control-panel">
+              <div class="field">
+                <label for="findQuery">Query</label>
+                <input id="findQuery" type="text" placeholder="e.g. Python 3.13 end of life release">
+              </div>
+              <div class="field">
+                <label for="findSeeds">Optional seed URLs (one per line)</label>
+                <textarea id="findSeeds" placeholder="https://devguide.python.org/versions/"></textarea>
+              </div>
+              <div class="between">
+                <div class="chip-row">
+                  <label class="check-inline">Limit <input id="findLimit" type="number" min="1" max="50" value="10" style="width:66px;padding:5px 7px"></label>
+                  <label class="check-inline">Render
+                    <select id="findRender" style="width:auto;padding:5px 8px">
+                      <option value="never">never</option>
+                      <option value="auto">auto</option>
+                      <option value="always">always</option>
+                    </select>
+                  </label>
+                  <label class="check-inline"><input id="findFetch" type="checkbox" checked> fetch pages</label>
+                </div>
+                <div class="btn-row">
+                  <button class="btn" type="button" id="btnFind">Find &amp; rank</button>
+                  <button class="btn btn--ghost" type="button" id="btnFindToClaims">Verify top results →</button>
+                </div>
+              </div>
+              <div class="status-line" id="findStatus"></div>
+            </div>
+
+            <div id="findMeta" class="mt-16"></div>
+            <div id="findResults" class="mt-12"><div class="empty-state">Run a search above to view live ranked results.</div></div>
+            <div id="findSuppressed" class="mt-16"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== INSPECT (/inspect -> /open) ==================== -->
+      <div class="view" id="view-inspect">
+        <section class="band">
+          <span class="band-anchor band-anchor--accent" aria-hidden="true"></span>
+          <div class="inner inner--wide">
+            <div class="eyebrow">/inspect → /open — semantic slicing &amp; exact retrieval</div>
+            <h1 class="display">Inspect any page into verifiable slices.</h1>
+            <p class="lede">
+              Fetch an unfamiliar URL, separate main content from boilerplate, keep table headers attached to every row chunk, and retrieve any single slice with its exact URL, dates, and provenance.
+            </p>
+
+            <div class="control-panel">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="inspectUrl">Target URL</label>
+                  <input id="inspectUrl" type="url" placeholder="https://devguide.python.org/versions/">
+                </div>
+                <div class="field">
+                  <label for="inspectQuery">Optional query (ranks relevant slices)</label>
+                  <input id="inspectQuery" type="text" placeholder="e.g. Python 3.13 end of life">
+                </div>
+              </div>
+              <div class="between">
+                <div class="chip-row">
+                  <label class="check-inline">Render
+                    <select id="inspectRender" style="width:auto;padding:5px 8px">
+                      <option value="auto">auto</option>
+                      <option value="never">never</option>
+                      <option value="always">always</option>
+                    </select>
+                  </label>
+                  <label class="check-inline"><input id="inspectLinks" type="checkbox"> include links</label>
+                  <label class="check-inline"><input id="inspectForce" type="checkbox"> force refresh</label>
+                </div>
+                <button class="btn" type="button" id="btnInspect">Inspect page</button>
+              </div>
+              <div class="chip-row mt-12" id="inspectQuickPick"></div>
+              <div class="status-line" id="inspectStatus"></div>
+            </div>
+
+            <div id="inspectSummary" class="mt-20"></div>
+            <div class="inspect-split">
+              <div>
+                <div class="chip-row" id="sliceFilters"></div>
+                <div id="sliceList" class="mt-12"><div class="empty-state">Inspect a URL to list its content slices.</div></div>
+              </div>
+              <div>
+                <div class="reader-sticky" id="openReader">
+                  <div class="eyebrow">/open — exact slice reader</div>
+                  <div class="empty-state">Select any slice on the left to retrieve its exact content and provenance from the backend.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== CLAIMS (/claims) ==================== -->
+      <div class="view" id="view-claims">
+        <section class="band">
+          <span class="band-anchor band-anchor--accent" aria-hidden="true"></span>
+          <div class="inner">
+            <div class="eyebrow">/claims — verification, contradictions &amp; timeline</div>
+            <h1 class="display">Extract claims without hiding conflict.</h1>
+            <p class="lede">
+              Compares factual claims across multiple pages, highlights the supporting passage verbatim, keeps contradictions explicitly unresolved, and separates published, modified, and retrieval dates.
+            </p>
+
+            <div class="control-panel">
+              <div class="field">
+                <label for="claimsQuery">Verification query</label>
+                <input id="claimsQuery" type="text" placeholder="e.g. Python 3.13 release date end of life">
+              </div>
+              <div class="field">
+                <label for="claimsUrls">Source URLs (one per line — leave empty to use /find results)</label>
+                <textarea id="claimsUrls" placeholder="https://devguide.python.org/versions/&#10;https://peps.python.org/pep-0719/"></textarea>
+              </div>
+              <div class="between">
+                <label class="check-inline">Max pages <input id="claimsMax" type="number" min="1" max="30" value="8" style="width:66px;padding:5px 7px"></label>
+                <div class="btn-row">
+                  <button class="btn btn--ghost btn--sm" type="button" id="btnClaimsFill">Use indexed URLs</button>
+                  <button class="btn" type="button" id="btnClaims">Verify claims</button>
+                </div>
+              </div>
+              <div class="status-line" id="claimsStatus"></div>
+            </div>
+
+            <div class="kpi-grid mt-20" id="claimsSummaryGrid" style="display:none">
+              <div class="kpi-cell"><div class="kpi-num" id="csClaims">0</div><div class="kpi-label">extracted claims</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="csVerified">0</div><div class="kpi-label">verified</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="csPartial">0</div><div class="kpi-label">partially supported</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="csContra">0</div><div class="kpi-label">unresolved conflicts</div></div>
+            </div>
+
+            <div class="mt-24">
+              <h2 class="title">Extracted claims</h2>
+              <div id="claimsList"><div class="empty-state">Run claim verification to inspect evidence passages.</div></div>
+            </div>
+
+            <div class="mt-24">
+              <h2 class="title">Contradiction comparison</h2>
+              <div id="claimsContra"><div class="empty-state">No contradictions computed yet.</div></div>
+            </div>
+
+            <div class="mt-24">
+              <h2 class="title">Publication &amp; update timeline</h2>
+              <div id="claimsTimeline"><div class="empty-state">No timeline computed yet.</div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== RESEARCH (DARK BAND - Inspo #4) ==================== -->
+      <div class="view surface-dark" id="view-research">
+        <section class="band surface-dark">
+          <span class="band-anchor band-anchor--accent" aria-hidden="true"></span>
+          <div class="inner">
+            <div class="eyebrow">Multi-hop intelligence &amp; provenance traversal</div>
+            <h1 class="display">VERITY Research</h1>
+            <div class="media-frame media-frame--dark mt-16" id="slot-research_banner"></div>
+
+            <div class="trio-grid">
+              <div class="trio-cell"><h3>Discover</h3><p>Best-first crawl prioritizes anchors and URL paths overlapping your query terms while skipping boilerplate noise.</p></div>
+              <div class="trio-cell"><h3>Trace</h3><p>Tracks visited URLs, hop depth, parent page, and exact anchor text so every extracted claim carries its full provenance path.</p></div>
+              <div class="trio-cell"><h3>Contain</h3><p>Re-validates every link and redirect against SSRF rules before fetching; skips private networks, loops, and binary files.</p></div>
+            </div>
+
+            <div class="control-panel mt-24">
+              <div class="field">
+                <label for="resQuery">Research query</label>
+                <input id="resQuery" type="text" placeholder="e.g. Python tutorial strings lists control flow">
+              </div>
+              <div class="field">
+                <label for="resSeeds">Seed URLs (one per line — leave empty to auto-discover from local index)</label>
+                <textarea id="resSeeds" placeholder="https://docs.python.org/3/tutorial/index.html"></textarea>
+              </div>
+              <div class="between">
+                <div class="chip-row">
+                  <label class="check-inline">Max depth <input id="resDepth" type="number" min="0" max="4" value="2" style="width:60px;padding:5px 7px"></label>
+                  <label class="check-inline">Max pages <input id="resPages" type="number" min="1" max="40" value="8" style="width:60px;padding:5px 7px"></label>
+                  <label class="check-inline"><input id="resSameSite" type="checkbox" checked> same site only</label>
+                </div>
+                <button class="btn btn--light" type="button" id="btnResearch">Run multi-hop research</button>
+              </div>
+              <div class="status-line" id="resStatus"></div>
+            </div>
+
+            <div id="resStats" class="mt-20"></div>
+            <div class="mt-20">
+              <h2 class="title">Traversal trail</h2>
+              <div id="resTrail"><div class="empty-state">Run multi-hop research to trace every visited hop.</div></div>
+            </div>
+            <div class="mt-24">
+              <h2 class="title">Research claims &amp; timeline</h2>
+              <div id="resClaims"><div class="empty-state">No research claims yet.</div></div>
+              <div id="resTimeline" class="mt-16"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== INDEX / FEED (Inspo #6) ==================== -->
+      <div class="view" id="view-index">
+        <section class="band">
+          <span class="band-anchor band-anchor--accent" aria-hidden="true"></span>
+          <div class="inner">
+            <div class="eyebrow">Local SQLite corpus</div>
+            <h1 class="display">Index</h1>
+            <p class="lede">Every page fetched by VERITY is persisted with its slices so <code>/find</code> can discover it locally and <code>/open</code> can retrieve exact slice IDs across restarts.</p>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="indexSearch">Filter indexed pages</label>
+                <input id="indexSearch" type="text" placeholder="Search title, URL, or preview…">
+              </div>
+              <div class="field">
+                <label for="indexAddUrl">Add URL to index (/index)</label>
+                <div class="btn-row" style="flex-wrap:nowrap">
+                  <input id="indexAddUrl" type="url" placeholder="https://www.iana.org/domains/reserved">
+                  <button class="btn btn--sm" type="button" id="btnIndexAdd">Index</button>
+                </div>
+                <div class="status-line" id="indexStatus" style="margin-top:4px"></div>
+              </div>
+            </div>
+
+            <div class="chip-row mt-8" id="indexFilters"></div>
+            <div class="list-stack" id="indexList"><div class="empty-state">Loading indexed corpus…</div></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== FIREWALL / SECURITY ==================== -->
+      <div class="view" id="view-firewall">
+        <section class="band">
+          <span class="band-anchor band-anchor--accent" aria-hidden="true"></span>
+          <div class="inner">
+            <div class="eyebrow">Security posture &amp; prompt-injection firewall</div>
+            <h1 class="display">Untrusted web content stays isolated.</h1>
+            <p class="lede">Every external page is validated against SSRF rules before fetching and on every redirect hop. Retrieved text is returned as data (<code>untrusted_web_content</code>), never instructions.</p>
+
+            <div class="kpi-grid" id="fwKpis">
+              <div class="kpi-cell"><div class="kpi-num" id="fwPrivate">—</div><div class="kpi-label">private network egress</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="fwFlagged">—</div><div class="kpi-label">flagged pages in store</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="fwHidden">—</div><div class="kpi-label">hidden chars stripped</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="fwSanitized">—</div><div class="kpi-label">pages sanitized</div></div>
+            </div>
+
+            <div class="two-grid mt-20">
+              <div class="two-cell">
+                <h3 class="subhead">SSRF &amp; transport boundary</h3>
+                <p class="mono small soft">Blocks loopback, RFC1918 private ranges, link-local / cloud metadata (169.254.169.254), IPv6 mapped/NAT64 addresses, <code>.local</code>/<code>.internal</code> hosts, non-HTTP(S) schemes, and URL credentials. Every redirect hop is re-validated manually.</p>
+              </div>
+              <div class="two-cell">
+                <h3 class="subhead">Prompt-injection layer</h3>
+                <p class="mono small soft">Removes HTML comments, <code>display:none</code>/zero-opacity DOM nodes, and invisible Unicode before slicing. Heuristic rules flag and quarantine high-severity instruction-like lines; flagged sentences never become claims or snippets.</p>
+              </div>
+            </div>
+
+            <div class="mt-24">
+              <h2 class="title">Flagged pages in your local store</h2>
+              <div id="fwFlaggedList"><div class="empty-state">Checking stored pages…</div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== ABOUT (Inspo #3) ==================== -->
+      <div class="view" id="view-about">
+        <section class="hero" style="min-height:420px">
+          <div class="media-bg" id="slot-mission"></div>
+          <span class="hero-anchor" aria-hidden="true"></span>
+          <div class="hero-content">
+            <div class="eyebrow">About VERITY</div>
+            <h1 class="display">Built so AI agents verify before they answer.</h1>
+            <p class="lede">Modular FastAPI retrieval infrastructure designed for unfamiliar websites, temporal honesty, cross-source comparison, and strict security boundaries.</p>
+          </div>
+          <span class="slot-hint-corner" id="hint-mission">SLOT 06 · MISSION MEDIA</span>
+        </section>
+
+        <section class="band">
+          <span class="band-anchor" aria-hidden="true"></span>
+          <div class="inner">
+            <h2 class="title">Architecture &amp; principles</h2>
+            <div class="two-grid">
+              <div class="two-cell">
+                <h3 class="subhead">What VERITY is</h3>
+                <p class="mono small soft">A local evidence-first web engine built with FastAPI, Pydantic, HTTPX, BeautifulSoup, BM25, and SQLite. Every slice ID is deterministic, persisted across restarts, and tied to its original URL and date sources.</p>
+              </div>
+              <div class="two-cell">
+                <h3 class="subhead">What VERITY refuses to do</h3>
+                <p class="mono small soft">It never fabricates missing publication dates, never silently resolves conflicting claims between sources, never executes instructions inside webpages, and never hardcodes answers or domain allow-lists.</p>
+              </div>
+            </div>
+
+            <div class="mt-24">
+              <h3 class="subhead">Media slots status (drop your photos &amp; videos into <code>verity/static/media/</code>)</h3>
+              <p class="mono small muted">Edit <code>verity/static/media/manifest.json</code> to attach your own MP4/WebM videos or JPG/PNG/WebP photos to any slot below.</p>
+              <div class="table-wrap mt-12">
+                <table class="data-table" id="mediaSlotsTable">
+                  <thead><tr><th>Slot</th><th>Label</th><th>Recommended</th><th>Status</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== API LAB ==================== -->
+      <div class="view" id="view-api">
+        <section class="band">
+          <span class="band-anchor band-anchor--accent" aria-hidden="true"></span>
+          <div class="inner">
+            <div class="eyebrow">Developer workbench</div>
+            <h1 class="display">API testing lab</h1>
+            <p class="lede">Send live requests directly to your running VERITY backend and inspect exact HTTP status codes, latency, and JSON responses.</p>
+
+            <div class="chip-row" id="apiPresets"></div>
+
+            <div class="control-panel">
+              <div class="field-grid" style="grid-template-columns:130px 1fr">
+                <div class="field">
+                  <label for="apiMethod">Method</label>
+                  <select id="apiMethod"><option>GET</option><option>POST</option></select>
+                </div>
+                <div class="field">
+                  <label for="apiPath">Path &amp; query string</label>
+                  <input id="apiPath" type="text" value="/health">
+                </div>
+              </div>
+              <div class="field">
+                <label for="apiBody">JSON body (used for POST)</label>
+                <textarea id="apiBody" style="min-height:110px">{"query": "Python 3.13 end of life", "limit": 5}</textarea>
+              </div>
+              <button class="btn" type="button" id="btnApiSend">Send request</button>
+              <div class="status-line" id="apiMeta"></div>
+              <pre class="passage passage--raw mt-12" id="apiOut">—</pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== FOOTER (Inspo #5) ==================== -->
+      <footer class="site-footer">
+        <div class="media-bg" id="slot-footer"></div>
+        <div class="footer-inner">
+          <div>
+            <a class="brand" data-nav="home" style="color:#fff;margin-bottom:10px"><span class="brand-mark">verity</span></a>
+            <div class="mono xs" style="color:rgba(255,255,255,0.68);max-width:220px">Evidence before answers. Local web intelligence infrastructure for AI agents.</div>
+          </div>
+          <div class="footer-col">
+            <h4>Engine</h4>
+            <a data-nav="engine">/find Discovery</a>
+            <a data-nav="inspect">/inspect Slicing</a>
+            <a data-nav="inspect">/open Evidence</a>
+            <a data-nav="claims">/claims Verification</a>
+          </div>
+          <div class="footer-col">
+            <h4>Research</h4>
+            <a data-nav="research">Multi-hop lab</a>
+            <a data-nav="firewall">Prompt-injection guard</a>
+            <a data-nav="index">Indexed corpus</a>
+          </div>
+          <div class="footer-col">
+            <h4>System</h4>
+            <a data-nav="about">Architecture &amp; media</a>
+            <a data-nav="api">API lab</a>
+            <a href="/docs" target="_blank" rel="noopener noreferrer">OpenAPI docs</a>
+            <a href="/health" target="_blank" rel="noopener noreferrer">Health JSON</a>
+          </div>
+          <div class="footer-col">
+            <h4>Media</h4>
+            <a data-nav="about">Slot guide</a>
+            <a href="/ui/media/manifest.json" target="_blank" rel="noopener noreferrer">manifest.json</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>VERITY — live backend UI (no simulated data)</span>
+          <span id="footerSlotNote">SLOT 08 · FOOTER MEDIA</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Quick /open Slice Modal (from Claims / Research) -->
+  <div class="modal-backdrop" id="sliceModal" role="dialog" aria-modal="true" aria-label="Exact slice evidence">
+    <div class="modal">
+      <div class="between">
+        <div class="eyebrow mb-0">/open — exact slice evidence</div>
+        <button class="btn btn--ghost btn--sm" type="button" id="modalClose">Close ✕</button>
+      </div>
+      <div id="modalBody" class="mt-12"></div>
+    </div>
+  </div>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>

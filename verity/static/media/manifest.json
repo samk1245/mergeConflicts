@@ -1,0 +1,69 @@
+{
+  "_note": "Drop your photos/videos into verity/static/media/ and set each slot's 'src' (e.g. '/ui/media/hero.mp4') and 'type' ('video' or 'image'). Set 'poster' for video thumbnails. Leave 'src' as null to show the clean architectural placeholder.",
+  "slots": {
+    "hero": {
+      "label": "SLOT 01 · HERO BACKGROUND",
+      "recommended": "16:9 or 21:9 · looping MP4/WebM or high-res JPG/WebP",
+      "type": "video",
+      "src": "/ui/media/hero.mp4",
+      "poster": null,
+      "alt": "VERITY hero visual"
+    },
+    "feature_wide": {
+      "label": "SLOT 02 · PLATFORM SHOWCASE",
+      "recommended": "16:9 · product screenshot, motion loop, or editorial photo",
+      "type": null,
+      "src": null,
+      "poster": null,
+      "alt": "VERITY evidence workflow showcase"
+    },
+    "carousel_1": {
+      "label": "SLOT 03 · DEMO REEL 01 (/find)",
+      "recommended": "16:9 · MP4/WebM clip or JPG/WebP",
+      "type": null,
+      "src": null,
+      "poster": null,
+      "alt": "VERITY discovery and ranking demo"
+    },
+    "carousel_2": {
+      "label": "SLOT 04 · DEMO REEL 02 (/inspect -> /open)",
+      "recommended": "16:9 · MP4/WebM clip or JPG/WebP",
+      "type": null,
+      "src": null,
+      "poster": null,
+      "alt": "VERITY semantic slicing and exact retrieval demo"
+    },
+    "carousel_3": {
+      "label": "SLOT 05 · DEMO REEL 03 (/claims & /research)",
+      "recommended": "16:9 · MP4/WebM clip or JPG/WebP",
+      "type": null,
+      "src": null,
+      "poster": null,
+      "alt": "VERITY claim verification and multi-hop demo"
+    },
+    "mission": {
+      "label": "SLOT 06 · ABOUT / MISSION BANNER",
+      "recommended": "16:9 · moody wide photo or subtle video loop",
+      "type": null,
+      "src": null,
+      "poster": null,
+      "alt": "VERITY mission banner"
+    },
+    "research_banner": {
+      "label": "SLOT 07 · RESEARCH & SECURITY BANNER",
+      "recommended": "16:9 · dark editorial photo, collage, or video",
+      "type": null,
+      "src": null,
+      "poster": null,
+      "alt": "VERITY security and research banner"
+    },
+    "footer": {
+      "label": "SLOT 08 · FOOTER ATMOSPHERIC BACKGROUND",
+      "recommended": "21:9 or 16:9 · calm dark/toned wide photo or video",
+      "type": "video",
+      "src": "/ui/media/footer.mp4",
+      "poster": null,
+      "alt": "VERITY footer background"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In — VERITY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body class="auth-page-body">
+  <main class="auth-shell auth-shell--standalone">
+    <div class="auth-visual">
+      <div class="media-bg" id="authBg"></div>
+      <div class="auth-visual-inner">
+        <div>
+          <a class="brand" href="/login" style="color:#fff;margin-bottom:0">
+            <span class="brand-mark">verity</span>
+            <span class="brand-tag">v0.1</span>
+          </a>
+        </div>
+        <div class="auth-visual-copy">
+          <div class="eyebrow" style="color:rgba(242,245,248,0.65)">Local workspace access</div>
+          <h1 class="display" style="font-size:clamp(30px,3.6vw,48px);margin-bottom:16px">Evidence before answers.</h1>
+          <p class="lede" style="color:rgba(242,245,248,0.82);margin-bottom:22px">
+            Sign in to access your VERITY web intelligence dashboard, inspect semantic slices, verify claims, and run multi-hop research.
+          </p>
+          <div class="auth-notes">
+            <div class="auth-note"><span class="auth-note-dot"></span><span>Passwords hashed with Argon2id — never stored in plaintext</span></div>
+            <div class="auth-note"><span class="auth-note-dot"></span><span>Session tokens hashed with SHA-256 in local SQLite</span></div>
+            <div class="auth-note"><span class="auth-note-dot"></span><span>HttpOnly · SameSite=Lax cookie authentication</span></div>
+          </div>
+        </div>
+        <div class="mono xs" style="color:rgba(242,245,248,0.52)">VERITY · evidence-first web intelligence</div>
+      </div>
+    </div>
+
+    <div class="auth-pane">
+      <div class="auth-card">
+        <div class="auth-tabs" aria-label="Authentication navigation">
+          <a class="auth-tab is-active" href="/login" aria-current="page">Sign in</a>
+          <a class="auth-tab" href="/signup">Sign up</a>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="eyebrow">Welcome back</div>
+          <h2 class="title" style="margin-bottom:6px">Sign in to VERITY</h2>
+          <p class="mono xs muted" style="margin:0 0 20px">Enter your account email and password to continue to the dashboard.</p>
+
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" autofocus required>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="pw-wrap">
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+              <button type="button" class="pw-toggle" id="loginPwToggle" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+
+          <div class="between" style="margin:4px 0 12px">
+            <label class="check-inline">
+              <input id="rememberMe" name="remember_me" type="checkbox">
+              <span>Remember me</span>
+            </label>
+          </div>
+
+          <button class="btn auth-submit" type="submit" id="btnLogin">Sign In</button>
+          <div class="status-line" id="loginStatus" role="alert"></div>
+
+          <div class="auth-switch mono xs muted">
+            New to VERITY? <a href="/signup">Create an account</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="/ui/auth.js"></script>
+</body>
+</html>
